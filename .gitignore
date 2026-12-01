@@ -23,6 +23,10 @@ stim/faces/*.jpg
 code/figures/
 *.webloc
 
+## Timestamped safety copies (file.ext.YYYYMMDD_HHMMSS)
+*.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]
+*.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]/
+
 
 # History files
 .Rhistory
