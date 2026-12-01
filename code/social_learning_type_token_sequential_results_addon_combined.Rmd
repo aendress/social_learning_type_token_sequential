@@ -33,7 +33,7 @@ ggpubr::ggarrange(
 
 ```
 
-The raw ratings are shown in Figure \ref{fig:plot-ratings-combined-raw} and Table \ref{tab:print-descriptives-ratings-combined-raw2}. As shown in Table \ref{tab:clmm-raw-effects-of-valency-combined2}, a CLMM with a logit link function, including the fixed predictors Valence and Frequency Condition, their interaction, and a random slope for participants, showed that, for both acceptability questions, good deeds were judged more positively than neutral ones, and neutral ones more positively than bad ones. The valence manipulation was thus successful.
+The raw ratings are shown in Figure \ref{fig:plot-ratings-combined-raw} and Table \ref{tab:print-descriptives-ratings-combined-raw2}. As shown in Table \ref{tab:clmm-raw-effects-of-valency-combined2}, a CLMM with a logit link function, including the fixed predictors Valence and Frequency Condition, their interaction, and a random intercept for participants, showed that, for both acceptability questions, good deeds were judged more positively than neutral ones, and neutral ones more positively than bad ones. The valence manipulation was thus successful.
 
 
 ```{r clmm-raw-effects-of-valency-combined, results = 'hide'}
@@ -47,7 +47,7 @@ clmm.social.type.token.sequential.raw.effects.of.valency %>%
     tidyr::unite(pack.col, question, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>%
     kable.packed("pack.col",
-                 caption = paste0("Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random slope for participants. See Table~\\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. ", SIG_CODES),
+                 caption = paste0("Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random intercept for participants. See Table~\\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. ", SIG_CODES),
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  booktabs = TRUE,
                  escape = FALSE,
@@ -155,7 +155,7 @@ For both \emph{third-party acceptability} and \emph{prevalence}, ratings in both
 `r clearpage()`
 ### Confirmation with ordinal model
 
-I confirmed these results with a series of CLMMs. For each domain (acceptability and prevalence), I included the fixed factor predictors Frequency Condition (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence) and Valence (with the reference level set to neutral), as well as a random slope for participants.
+I confirmed these results with a series of CLMMs. For each domain (acceptability and prevalence), I included the fixed factor predictors Frequency Condition (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence) and Valence (with the reference level set to neutral), as well as a random intercept for participants.
 
 
 
@@ -198,16 +198,9 @@ dplyr::bind_rows(
                 stringr::str_replace_all(current_question, "\\.", "-")
             )
 
-            separation_note <- if (current_question == "third.party.acceptability") {
-                " For the Low Type-Frequency vs. Single Occurrence contrast, the Valence $\\times$ Frequency Condition interaction was omitted (additive model used) due to complete separation encountered in one of the individual samples (zero observations at the lowest rating for good actions)."
-            } else {
-                ""
-            }
-
             current_caption <- glue::glue(
                 "\\label{{{current_ref_label}}}",
-                "Results from a set of cumulative link mixed models fit on the combined sample for \\textbf{{{current_question_str}}}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random slope for participants.",
-                "{separation_note} ",
+                "Results from a set of cumulative link mixed models fit on the combined sample for \\textbf{{{current_question_str}}}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. ",
                 "See Table~\\ref{{tab:clmm-vs-single-occurrence-print}} for separate results for each sample. {SIG_CODES}"
             )
 
@@ -334,7 +327,7 @@ dplyr::bind_rows(
 
             current_caption <- glue::glue(
                 "\\label{{{current_ref_label}}}",
-                "Results from a set of cumulative link mixed models for the combined sample for \\textbf{{{current_question_str}}}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random slope for participants. ",
+                "Results from a set of cumulative link mixed models for the combined sample for \\textbf{{{current_question_str}}}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random intercept for participants. ",
                 "See Table~\\ref{{tab:clmm-high-vs-low-type-frequency-print}} for separate results for each sample. {SIG_CODES}"
             )
 
@@ -424,7 +417,7 @@ As shown in Table \ref{tab:clmm-raw-effects-of-valency-combined2}, acceptability
 ## Comparisons of the High and Low Type-Frequency conditions against the Single-Occurrence condition
 ### GLMMs
 
-I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants. The results are shown in Tables \ref{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability} (First-Party Acceptability), \ref{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability} (Third-Party Acceptability), and \ref{tab:glmm-vs-single-occurrence-combined-print-prevalence} (Prevalence).
+I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions. The results are shown in Tables \ref{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability} (First-Party Acceptability), \ref{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability} (Third-Party Acceptability), and \ref{tab:glmm-vs-single-occurrence-combined-print-prevalence} (Prevalence).
 
 
 
@@ -453,7 +446,7 @@ glmm.social.type.token.sequential.vs.single.occurrence %>%
 
         current_caption <- glue::glue(
             "\\label{{{current_ref_label}}}",
-            "Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \\textbf{{{current_question_str}}}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. See Table~\\ref{{tab:glmm-vs-single-occurrence-print}} for separate results for each sample. {SIG_CODES}"
+            "Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \\textbf{{{current_question_str}}}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\\ref{{tab:glmm-vs-single-occurrence-print}} for separate results for each sample. {SIG_CODES}"
         )
 
         # relabel_questions() deferred to here so raw question value is
@@ -524,7 +517,7 @@ There was also a main effect of Valence, as well as a significant interaction be
 
 ### GLMMs
 
-I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants and actions.
+I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions.
 
 When comparing the high type-frequency condition to the low type-frequency condition, the results of the GLMMs were broadly similar to those obtained from the CLMMs and the mixed ANOVAs. For first-party acceptability, third-party acceptability and prevalence, ratings in the high type-frequency condition were higher than in the low type-frequency condition.
 
@@ -547,7 +540,7 @@ glmm.social.type.token.sequential.for.glmm.high.vs.low.type.frequency %>%
     tidyr::unite(pack.col, question, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>% 
     kable.packed("pack.col",
-                 caption = paste0("Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. See Table~\\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. ", SIG_CODES),
+                 caption = paste0("Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. ", SIG_CODES),
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  booktabs = TRUE,
                  longtable = TRUE) %>%

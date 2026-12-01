@@ -217,12 +217,12 @@ For both third-party acceptability and prevalence, ratings in both the high and 
 I confirmed these results with a series of CLMMs. For each domain (acceptability and prevalence), I included the fixed factor predictors Frequency Condition (High Type-Frequency vs.~Single Occurrence and Low Type-Frequency vs.~Single Occurrence) and Valence (with the reference level set to neutral), as well as a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points.
 
 \begin{longtable}[t]{lrrrrrrl}
-\caption{\label{tab:clmm-vs-single-occurrence-print}Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. For the Low Type-Frequency vs. Single Occurrence contrast in Third-Party Acceptability, the Valence $\times$ Frequency Condition interaction was omitted (additive model used) due to complete separation caused by zero observations at the lowest rating for good actions in the testable sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
+\caption{\label{tab:clmm-vs-single-occurrence-print}Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
 \endfirsthead
-\caption[]{\label{tab:clmm-vs-single-occurrence-print}Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. For the Low Type-Frequency vs. Single Occurrence contrast in Third-Party Acceptability, the Valence $\times$ Frequency Condition interaction was omitted (additive model used) due to complete separation caused by zero observations at the lowest rating for good actions in the testable sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
+\caption[]{\label{tab:clmm-vs-single-occurrence-print}Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
@@ -311,18 +311,30 @@ Cond:high
 \hspace{1em}Type-Freq. & -0.181 & 0.227 & -0.627 & 0.264 & -0.798 & 0.425 & ns\\
 \addlinespace[0.3em]
 \multicolumn{8}{l}{\textbf{Third Party Acceptability - Low Type-Frequency (vs. Single Occurrence) - Students}}\\
-\hspace{1em}Valence:bad & -2.239 & 0.517 & -3.253 & -1.225 & -4.327 & 0.000 & ***\\
-\hspace{1em}Valence:good & 2.100 & 0.513 & 1.095 & 3.105 & 4.097 & 0.000 & ***\\
+\hspace{1em}Valence:bad & -2.030 & 0.541 & -3.090 & -0.970 & -3.754 & 0.000 & ***\\
+\hspace{1em}Valence:good & 1.966 & 0.533 & 0.920 & 3.012 & 3.685 & 0.000 & ***\\
 Freq.
 Cond:low
-\hspace{1em}Type-Freq. & 1.090 & 0.119 & 0.857 & 1.323 & 9.165 & 0.000 & ***\\
+\hspace{1em}Type-Freq. & 1.112 & 0.199 & 0.723 & 1.501 & 5.602 & 0.000 & ***\\
+Valence:bad$\times$Freq.
+Cond:low
+\hspace{1em}Type-Freq. & -0.392 & 0.281 & -0.943 & 0.159 & -1.396 & 0.163 & ns\\
+Valence:good$\times$Freq.
+Cond:low
+\hspace{1em}Type-Freq. & 0.333 & 0.283 & -0.222 & 0.888 & 1.176 & 0.240 & ns\\
 \addlinespace[0.3em]
 \multicolumn{8}{l}{\textbf{Third Party Acceptability - Low Type-Frequency (vs. Single Occurrence) - Testable}}\\
-\hspace{1em}Valence:bad & -2.071 & 0.342 & -2.742 & -1.400 & -6.048 & 0.000 & ***\\
-\hspace{1em}Valence:good & 1.679 & 0.350 & 0.994 & 2.364 & 4.802 & 0.000 & ***\\
+\hspace{1em}Valence:bad & -2.417 & 0.357 & -3.118 & -1.717 & -6.762 & 0.000 & ***\\
+\hspace{1em}Valence:good & 1.557 & 0.362 & 0.848 & 2.267 & 4.302 & 0.000 & ***\\
 Freq.
 Cond:low
-\hspace{1em}Type-Freq. & 1.209 & 0.079 & 1.053 & 1.364 & 15.258 & 0.000 & ***\\
+\hspace{1em}Type-Freq. & 0.893 & 0.130 & 0.638 & 1.148 & 6.865 & 0.000 & ***\\
+Valence:bad$\times$Freq.
+Cond:low
+\hspace{1em}Type-Freq. & 0.669 & 0.181 & 0.314 & 1.025 & 3.691 & 0.000 & ***\\
+Valence:good$\times$Freq.
+Cond:low
+\hspace{1em}Type-Freq. & 0.247 & 0.195 & -0.135 & 0.630 & 1.267 & 0.205 & ns\\
 \addlinespace[0.3em]
 \multicolumn{8}{l}{\textbf{Prevalence - High Type-Frequency (vs. Single Occurrence) - Students}}\\
 \hspace{1em}Valence:bad & 0.493 & 0.355 & -0.202 & 1.188 & 1.391 & 0.164 & ns\\
@@ -759,15 +771,15 @@ Valence & N & $M$ & $\mathit{SE}$ & Cohen's $d$ & $p$ & $p_{\text{hb}}$ &  \\
 
 \subsubsection{GLMMs}\label{glmms}
 
-I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants. The results are shown in Table \ref{tab:glmm-vs-single-occurrence-print}.
+I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions. The results are shown in Table \ref{tab:glmm-vs-single-occurrence-print}.
 
 \begin{longtable}[t]{lrrrrrrrl}
-\caption{\label{tab:glmm-vs-single-occurrence-print}Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
+\caption{\label{tab:glmm-vs-single-occurrence-print}Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
 \endfirsthead
-\caption[]{\label{tab:glmm-vs-single-occurrence-print}Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
+\caption[]{\label{tab:glmm-vs-single-occurrence-print}Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
@@ -1053,7 +1065,7 @@ There was also a main effect of Valence, as well as a significant interaction be
 
 \subsubsection{GLMMs}\label{glmms-1}
 
-I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants and actions.
+I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions.
 
 When comparing the High Type-Frequency condition to the Low Type-Frequency condition, the results of the GLMMs were broadly similar to those obtained from the CLMMs and the mixed ANOVAs, with one exception. For first-party acceptability, the effect of Frequency Condition was not significant in the testable sample and only marginal in the student sample. It is unclear why this analysis diverges from the results of both the CLMMs and the ANOVAs (see below).
 
@@ -1062,12 +1074,12 @@ For third-party acceptability and prevalence, the effect of Frequency Condition 
 I also observed main effects of Valence, indicating that good actions were rated higher than neutral ones, and neutral actions higher than bad ones, except in prevalence ratings, where neutral and bad actions did not differ.
 
 \begin{longtable}[t]{lrrrrrrrl}
-\caption{\label{tab:glmm-high-vs-low-type-frequency-print}Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
+\caption{\label{tab:glmm-high-vs-low-type-frequency-print}Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
 \endfirsthead
-\caption[]{\label{tab:glmm-high-vs-low-type-frequency-print}Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
+\caption[]{\label{tab:glmm-high-vs-low-type-frequency-print}Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
@@ -1234,7 +1246,7 @@ As shown in Table \ref{tab:anova-high-vs-low-type-frequency-print}, results from
 \caption{Ratings for the combined sample. See Figure~\ref{fig:plot-ratings-raw} for separate results for each sample. The dots, error bars and violin represent the sample average, 95\% bootstrap confidence intervals and the distribution of the individual responses, respectively.}\label{fig:plot-ratings-combined-raw}
 \end{figure}
 
-The raw ratings are shown in Figure \ref{fig:plot-ratings-combined-raw} and Table \ref{tab:print-descriptives-ratings-combined-raw2}. As shown in Table \ref{tab:clmm-raw-effects-of-valency-combined2}, a CLMM with a logit link function, including the fixed predictors Valence and Frequency Condition, their interaction, and a random slope for participants, showed that, for both acceptability questions, good deeds were judged more positively than neutral ones, and neutral ones more positively than bad ones. The valence manipulation was thus successful.
+The raw ratings are shown in Figure \ref{fig:plot-ratings-combined-raw} and Table \ref{tab:print-descriptives-ratings-combined-raw2}. As shown in Table \ref{tab:clmm-raw-effects-of-valency-combined2}, a CLMM with a logit link function, including the fixed predictors Valence and Frequency Condition, their interaction, and a random intercept for participants, showed that, for both acceptability questions, good deeds were judged more positively than neutral ones, and neutral ones more positively than bad ones. The valence manipulation was thus successful.
 
 \clearpage
 
@@ -1263,11 +1275,11 @@ For both \emph{third-party acceptability} and \emph{prevalence}, ratings in both
 
 \subsubsection{Confirmation with ordinal model}\label{confirmation-with-ordinal-model-2}
 
-I confirmed these results with a series of CLMMs. For each domain (acceptability and prevalence), I included the fixed factor predictors Frequency Condition (High Type-Frequency vs.~Single Occurrence and Low Type-Frequency vs.~Single Occurrence) and Valence (with the reference level set to neutral), as well as a random slope for participants.
+I confirmed these results with a series of CLMMs. For each domain (acceptability and prevalence), I included the fixed factor predictors Frequency Condition (High Type-Frequency vs.~Single Occurrence and Low Type-Frequency vs.~Single Occurrence) and Valence (with the reference level set to neutral), as well as a random intercept for participants.
 
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-vs-single-occurrence-combined-print-first-party-acceptability}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{First-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random slope for participants. See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-vs-single-occurrence-combined-print-first-party-acceptability}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{First-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1310,7 +1322,7 @@ Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-vs-single-occurrence-combined-print-third-party-acceptability}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{Third-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random slope for participants. For the Low Type-Frequency vs. Single Occurrence contrast, the Valence $\times$ Frequency Condition interaction was omitted (additive model used) due to complete separation encountered in one of the individual samples (zero observations at the lowest rating for good actions). See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-vs-single-occurrence-combined-print-third-party-acceptability}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{Third-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1334,9 +1346,11 @@ Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$
 \hspace{1em}Freq. Cond:high Type-Freq. & 2.709 & 0.161 & 2.395 & 3.024 & 16.878 & 0.000 & ***\\
 \addlinespace[0.3em]
 \multicolumn{8}{l}{\textbf{Low Type-Frequency vs. Single Occurrence}}\\
-\hspace{1em}Valence:bad & -2.110 & 0.302 & -2.701 & -1.520 & -7.000 & 0.000 & ***\\
-\hspace{1em}Valence:good & 1.800 & 0.304 & 1.205 & 2.395 & 5.929 & 0.000 & ***\\
-\hspace{1em}Freq. Cond:low Type-Freq. & 1.169 & 0.066 & 1.040 & 1.298 & 17.771 & 0.000 & ***\\
+\hspace{1em}Valence:bad & -2.315 & 0.313 & -2.928 & -1.703 & -7.405 & 0.000 & ***\\
+\hspace{1em}Valence:good & 1.662 & 0.314 & 1.046 & 2.278 & 5.289 & 0.000 & ***\\
+\hspace{1em}Freq. Cond:low Type-Freq. & 0.942 & 0.108 & 0.730 & 1.154 & 8.708 & 0.000 & ***\\
+\hspace{1em}Valence:bad$\times$Freq. Cond:low Type-Freq. & 0.398 & 0.152 & 0.101 & 0.696 & 2.623 & 0.009 & **\\
+\hspace{1em}Valence:good$\times$Freq. Cond:low Type-Freq. & 0.292 & 0.160 & -0.021 & 0.606 & 1.828 & 0.068 & .\\
 \addlinespace[0.3em]
 \multicolumn{8}{l}{\textbf{Low Type-Frequency vs. Single Occurrence - bad valence only}}\\
 \hspace{1em}Freq. Cond:low Type-Freq. & 1.423 & 0.115 & 1.198 & 1.649 & 12.382 & 0.000 & ***\\
@@ -1351,7 +1365,7 @@ Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-vs-single-occurrence-combined-print-prevalence}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{Prevalence}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random slope for participants. See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-vs-single-occurrence-combined-print-prevalence}Results from a set of cumulative link mixed models fit on the combined sample for \textbf{Prevalence}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts, with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. See Table~\ref{tab:clmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1426,7 +1440,7 @@ I confirmed these results with a series of CLMMs. For each domain, I fitted a mo
 
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-first-party-acceptability}Results from a set of cumulative link mixed models for the combined sample for \textbf{First-Party Acceptability}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random slope for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-first-party-acceptability}Results from a set of cumulative link mixed models for the combined sample for \textbf{First-Party Acceptability}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random intercept for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1444,7 +1458,7 @@ Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-third-party-acceptability}Results from a set of cumulative link mixed models for the combined sample for \textbf{Third-Party Acceptability}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random slope for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-third-party-acceptability}Results from a set of cumulative link mixed models for the combined sample for \textbf{Third-Party Acceptability}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random intercept for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1471,7 +1485,7 @@ Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-prevalence}Results from a set of cumulative link mixed models for the combined sample for \textbf{Prevalence}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random slope for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:clmm-high-vs-low-type-frequency-combined-print-prevalence}Results from a set of cumulative link mixed models for the combined sample for \textbf{Prevalence}, contrasting the High Type-Frequency condition with the Low Type-Frequency condition, with fixed factor predictors Valence, Frequency Condition, and their interaction, as well as a random intercept for participants. See Table~\ref{tab:clmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrl}
 \toprule
@@ -1585,12 +1599,12 @@ First-party and third-party acceptability ratings were below the midpoint of 2.5
 Prevalence ratings showed a more complex relationship to valence. For bad and neutral actions, high- and low-type-frequency actions showed ratings above the midpoints, while single-occurrence actions showed ratings below the midpoint. For good actions, ratings were above the midpoint for all frequency conditions.
 
 \begin{longtable}[t]{lrrrrrrl}
-\caption{\label{tab:clmm-raw-effects-of-valency-combined2}Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random slope for participants. See Table~\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
+\caption{\label{tab:clmm-raw-effects-of-valency-combined2}Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random intercept for participants. See Table~\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
 \endfirsthead
-\caption[]{\label{tab:clmm-raw-effects-of-valency-combined2}Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random slope for participants. See Table~\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
+\caption[]{\label{tab:clmm-raw-effects-of-valency-combined2}Results from a set of cumulative link mixed models for the combined sample, fit separately for each domain (first-party acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random intercept for participants. See Table~\ref{tab:clmm-raw-effects-of-valency2} for separate results for each sample. Only the main effect of valence is shown. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
@@ -1700,11 +1714,11 @@ Valence & N & $M$ & $\mathit{SE}$ & Cohen's $d$ & $p$ & $p_{\text{hb}}$ &  \\
 
 \subsubsection{GLMMs}\label{glmms-2}
 
-I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants. The results are shown in Tables \ref{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability} (First-Party Acceptability), \ref{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability} (Third-Party Acceptability), and \ref{tab:glmm-vs-single-occurrence-combined-print-prevalence} (Prevalence).
+I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions. The results are shown in Tables \ref{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability} (First-Party Acceptability), \ref{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability} (Third-Party Acceptability), and \ref{tab:glmm-vs-single-occurrence-combined-print-prevalence} (Prevalence).
 
 \begin{table}
 \centering\centering
-\caption{\label{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{First-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:glmm-vs-single-occurrence-combined-print-first-party-acceptability}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{First-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrrl}
 \toprule
@@ -1743,7 +1757,7 @@ Cond:low
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{Third-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:glmm-vs-single-occurrence-combined-print-third-party-acceptability}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{Third-Party Acceptability}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrrl}
 \toprule
@@ -1782,7 +1796,7 @@ Cond:low
 \end{table}
 \begin{table}
 \centering\centering
-\caption{\label{tab:glmm-vs-single-occurrence-combined-print-prevalence}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{Prevalence}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
+\caption{\label{tab:glmm-vs-single-occurrence-combined-print-prevalence}Results from a set of generalized linear mixed models fit to the binarized trial-by-trial data on the combined sample for \textbf{Prevalence}, for the High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence contrasts. The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\ref{tab:glmm-vs-single-occurrence-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}
 \centering
 \begin{tabular}[t]{lrrrrrrrl}
 \toprule
@@ -1889,19 +1903,19 @@ There was also a main effect of Valence, as well as a significant interaction be
 
 \subsubsection{GLMMs}\label{glmms-3}
 
-I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants and actions.
+I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as ``unacceptable,'' and ratings of 3 or 4 as ``acceptable.'' The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions.
 
 When comparing the high type-frequency condition to the low type-frequency condition, the results of the GLMMs were broadly similar to those obtained from the CLMMs and the mixed ANOVAs. For first-party acceptability, third-party acceptability and prevalence, ratings in the high type-frequency condition were higher than in the low type-frequency condition.
 
 I also observed main effects of Valence, indicating that good actions were rated higher than neutral ones, and neutral actions higher than bad ones, except in prevalence ratings, where neutral and bad actions did not differ. For prevalence ratings, there was also an interaction between Valence and Frequency Condition.
 
 \begin{longtable}[t]{lrrrrrrrl}
-\caption{\label{tab:glmm-high-vs-low-type-frequency-combined-print}Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. See Table~\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
+\caption{\label{tab:glmm-high-vs-low-type-frequency-combined-print}Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant.}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule
 \endfirsthead
-\caption[]{\label{tab:glmm-high-vs-low-type-frequency-combined-print}Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. See Table~\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
+\caption[]{\label{tab:glmm-high-vs-low-type-frequency-combined-print}Results from a set of generalized linear mixed models for the combined sample using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fit separately for each domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. See Table~\ref{tab:glmm-high-vs-low-type-frequency-print} for separate results for each sample. Significance codes: *** $p \leq .001$, ** $p \leq .01$, * $p \leq .05$, . $p \leq .10$, ns = not significant. \textit{(continued)}}\\
 \toprule
 Parameter & Coefficient & $\mathit{SE}$ & $C$$I$ & $CI_{\text{low}}$ & $CI_{\text{high}}$ & z & $p$ &  \\
 \midrule

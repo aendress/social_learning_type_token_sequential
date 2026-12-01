@@ -1091,20 +1091,7 @@ dat.social.type.token.sequential.for.clmm.vs.single.occurrence <- purrr::map_dfr
 clmm.social.type.token.sequential.vs.single.occurrence <- dat.social.type.token.sequential.for.clmm.vs.single.occurrence %>%
     dplyr::group_by(question, targetActionStatus, population) %>%
     dplyr::group_modify(~ {
-        # For lowTypeFreq x third.party.acceptability, the testable sample has zero
-        # observations at rating=1 for good actions, causing complete separation and
-        # non-convergence of the interaction term. Use an additive model for all
-        # populations in this condition for consistency.
-        use_interaction <- !(.y$targetActionStatus == "lowTypeFreq" &
-                              .y$question == "third.party.acceptability")
-
-        clmm_formula <- if (use_interaction) {
-            rating ~ myValence * myQueriedActionStatus + (1|filename)
-        } else {
-            rating ~ myValence + myQueriedActionStatus + (1|filename)
-        }
-
-        ordinal::clmm(clmm_formula,
+        ordinal::clmm(rating ~ myValence * myQueriedActionStatus + (1|filename),
                       data = .x,
                       control = clmm.control(
                           method = "nlminb",
@@ -1215,7 +1202,7 @@ clmm.social.type.token.sequential.vs.single.occurrence %>%
     tidyr::unite(pack.col, question, targetActionStatus, population, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>% 
     kable.packed("pack.col",
-                 caption = "Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. For the Low Type-Frequency vs. Single Occurrence contrast in Third-Party Acceptability, the Valence $\\times$ Frequency Condition interaction was omitted (additive model used) due to complete separation caused by zero observations at the lowest rating for good actions in the testable sample. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
+                 caption = "Results from a set of cumulative link mixed models, fitted separately for each sample (testable and students), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence), with fixed factor predictors Frequency Condition and Valence, their interaction, and a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  booktabs = TRUE,
                  longtable = TRUE) %>%
@@ -1551,7 +1538,7 @@ As shown in Table \ref{tab:clmm-raw-effects-of-valency2}, acceptability ratings 
 ## Comparisons of the high and low type-frequency conditions against the single occurrence condition
 ### GLMMs
 
-I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants. The results are shown in Table \ref{tab:glmm-vs-single-occurrence-print}.
+I analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions. The results are shown in Table \ref{tab:glmm-vs-single-occurrence-print}.
 
 
 
@@ -1623,7 +1610,7 @@ glmm.social.type.token.sequential.vs.single.occurrence %>%
     tidyr::unite(pack.col, question, targetActionStatus, population, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>% 
     kable.packed("pack.col",
-                 caption = "Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random slopes for participants and actions. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
+                 caption = "Results from a set of generalized linear mixed models, fitted to the binarized trial-by-trial data, separately for each sample (online or student), domain (First-Party Acceptability, Third-Party Acceptability, and Prevalence), and frequency contrast (High Type-Frequency vs. Single Occurrence and Low Type-Frequency vs. Single Occurrence). The models included the fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  booktabs = TRUE,
                  longtable = TRUE) %>%
@@ -1771,7 +1758,7 @@ There was also a main effect of Valence, as well as a significant interaction be
 
 ### GLMMs
 
-I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and a random slope for participants and actions.
+I also analyzed the results using a series of generalized linear mixed models (GLMMs), in which responses were converted to binary outcomes on each trial: ratings of 1 or 2 were coded as "unacceptable," and ratings of 3 or 4 as "acceptable." The models included fixed factor predictors for Frequency Condition and Valence, their interaction, and random intercepts for participants and actions.
 
 When comparing the High Type-Frequency condition to the Low Type-Frequency condition, the results of the GLMMs were broadly similar to those obtained from the CLMMs and the mixed ANOVAs, with one exception. For first-party acceptability, the effect of Frequency Condition was not significant in the testable sample and only marginal in the student sample. It is unclear why this analysis diverges from the results of both the CLMMs and the ANOVAs (see below).
 
@@ -1843,7 +1830,7 @@ glmm.social.type.token.sequential.for.glmm.high.vs.low.type.frequency %>%
     tidyr::unite(pack.col, question, population, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>% 
     kable.packed("pack.col",
-                 caption = "Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and a random slope for participants. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
+                 caption = "Results from a set of generalized linear mixed models using binarized data (ratings of 1–2 coded as unacceptable, and 3–4 as acceptable), comparing the High Type-Frequency condition to the Low Type-Frequency condition. Models were fitted separately for each sample (online or student) and domain (First-Party Acceptability and Third-Party Acceptability), with fixed factor predictors Valence and Frequency Condition, their interaction, and random intercepts for participants and actions. Significance codes: *** $p \\leq .001$, ** $p \\leq .01$, * $p \\leq .05$, . $p \\leq .10$, ns = not significant.",
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  booktabs = TRUE,
                  longtable = TRUE) %>%
