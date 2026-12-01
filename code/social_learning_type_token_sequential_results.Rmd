@@ -825,7 +825,7 @@ clmm.social.type.token.sequential.raw.effects.of.valency %>%
     tidyr::unite(pack.col, question, population, sep = " - ") %>%
     dplyr::select(-Effects, -Group, -df_error) %>%
     kable.packed("pack.col",
-                 caption = "Results of a set of cumulative linear mixed model, fitted separately for each sample (online or students) and domain (first-part acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. Only the main effect of valence is shown. Significance codes: *** $p \\\\leq .001$, ** $p \\\\leq .01$, * $p \\\\leq .05$, . $p \\\\leq .10$, ns = not significant.",
+                 caption = "Results of a set of cumulative link mixed models, fitted separately for each sample (online or students) and domain (first-part acceptability and third-party acceptability), with the fixed factor predictors valence and frequency condition as well as their interaction, as well as a random intercept for participants. Models were fitted using adaptive Gauss-Hermite quadrature with 10 quadrature points. Only the main effect of valence is shown. Significance codes: *** $p \\\\leq .001$, ** $p \\\\leq .01$, * $p \\\\leq .05$, . $p \\\\leq .10$, ns = not significant.",
                  #col.names = c("", rep(c("N", "M", "SE", "Cohen's d", "p"), 2)),
                  escape = FALSE,
                  booktabs = TRUE,
@@ -1213,10 +1213,10 @@ clmm.social.type.token.sequential.vs.single.occurrence %>%
     kableExtra::kable_classic_2() 
 ```
 
-The results are shown in Table \ref{tab:clmm-vs-single-occurrence-print}. For first-party acceptability, ratings differed significantly from the single-occurrence condition only in the high type-frequency condition, confirming that first-party acceptability is primarily driven by type frequency. (In the student sample, some additional interactions emerged, but these could not be replicated in the testable sample.)
+The results are shown in Table \ref{tab:clmm-vs-single-occurrence-print}. For first-party acceptability, ratings differed significantly from the single-occurrence condition only in the high type-frequency condition, confirming that first-party acceptability is primarily driven by type frequency. (In the student sample, the effect of high type-frequency was reduced for bad actions relative to neutral actions, but this interaction could not be replicated in the testable sample.)
 
 
-For third-party acceptability and prevalence, both the high and low type-frequency conditions differed from the single-occurrence condition (except for the low type-frequency condition in third-party acceptability ratings within the student sample). However, the parameter estimates were approximately two to three times greater for the high type-frequency condition than for the low type-frequency condition.
+For third-party acceptability and prevalence, both the high and low type-frequency conditions differed from the single-occurrence condition. However, the parameter estimates were approximately two to three times greater for the high type-frequency condition than for the low type-frequency condition. For third-party acceptability in the testable sample, the effect of low type-frequency was larger for bad than for neutral actions.
 
 For prevalence, the effect of high type-frequency was reduced for good and bad actions relative to neutral actions, while the effect of token frequency was slightly stronger for bad actions in the testable sample.
 
