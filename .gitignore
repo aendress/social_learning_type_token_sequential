@@ -80,3 +80,16 @@ vignettes/*.pdf
 *.html
 *.Rhistory
 .positai
+
+## Backups, temporary and scratch files
+*from backup*
+*from-backup*
+*.Rmd.sav
+*.old
+tmp-pdfcrop-*.tex
+*.tmp.xlsx
+data/994749_sequential_1/results/tmp.tab
+code/unused_stuff.Rmd
+code/clm_sults.xlsx
+code/social_learning_type_token_sequential.bbl
+code/social_learning_type_token_sequential.blg
